@@ -150,7 +150,7 @@ python do_hash_rootfs (){
     HASH_OFFSET=DATA_BLOCKS * BLOCK_SIZE
     
     import subprocess
-    subprocess.Popen("veritysetup format --data-blocks=%d --hash-offset=%d %s %s > %s" %(DATA_BLOCKS, HASH_OFFSET, SQUASHFS_FILE_PATH, SQUASHFS_FILE_PATH, SUMMARY_FILE), shell=True)
+    subprocess.Popen("veritysetup format --data-blocks=%d --hash-offset=%d %s %s | sed 's/ *\\[bytes\\]//g' > %s" %(DATA_BLOCKS, HASH_OFFSET, SQUASHFS_FILE_PATH, SQUASHFS_FILE_PATH, SUMMARY_FILE), shell=True)
 }
 
 addtask hash_rootfs after do_image_complete before do_filogic_gen_image
