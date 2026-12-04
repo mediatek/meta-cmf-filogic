@@ -22,10 +22,10 @@ wrynose : repo init -u https://code.rdkcentral.com/r/rdkcmf/manifests  -b rdkb-2
 repo sync -j `nproc` --no-clone-bundle --no-tags
 
 #Get filogic BSP meta layer
-cd meta-filogic; git checkout db5e00722b6789a29a5626ed3bf94be1b2846c51; cd -;
+cd meta-filogic; git checkout 96a3d3887da1e88d671c2c8173cc461068a4c356; cd -;
 
 #Get filogic Adapter cmf layer
-cd meta-cmf-filogic; git checkout acd45bc84295e0bacef6b95c90c47116f274c85e; cd -;
+cd meta-cmf-filogic; git checkout a49cc5ad3094b5900d111440516039497e89237f; cd -;
 
 #Choose one platform to build
 #Filogic8800
